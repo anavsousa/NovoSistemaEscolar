@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+    <persistence-unit name="SistemaEscolarPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        
+        <!-- Classes de Entidade -->
+        <class>br.com.sistemaescola.Model.Pessoa</class>
+        <class>br.com.sistemaescola.Model.Aluno</class>
+        <class>br.com.sistemaescola.Model.Professor</class>
+        <class>br.com.sistemaescola.Model.Funcionario</class>
+        <class>br.com.sistemaescola.Model.Disciplina</class>
+        <class>br.com.sistemaescola.Model.Turma</class>
+        <class>br.com.sistemaescola.Model.Avaliacao</class>
+        <class>br.com.sistemaescola.Model.TipoDeAvaliacao</class>
+        <class>br.com.sistemaescola.Model.Boletim</class>
+        <class>br.com.sistemaescola.Model.Mensalidade</class>
+        <class>br.com.sistemaescola.Model.Endereco</class>
+        <class>br.com.sistemaescola.Model.Docente</class>
+        
+        <properties>
+            <!-- Configuração do NeonDB PostgreSQL -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://ep-fancy-grass-act7yf3e-pooler.sa-east-1.aws.neon.tech/neondb?sslmode=require&amp;channel_binding=require"/>
+            <property name="jakarta.persistence.jdbc.user" value="neondb_owner"/>
+            <property name="jakarta.persistence.jdbc.password" value="npg_O0aDfQbAJ2Ij"/>
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            
+            <!-- Configurações do Hibernate -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.use_sql_comments" value="false"/>
+            
+            <!-- Pool de Conexões -->
+            <property name="hibernate.c3p0.min_size" value="5"/>
+            <property name="hibernate.c3p0.max_size" value="20"/>
+            <property name="hibernate.c3p0.timeout" value="300"/>
+            <property name="hibernate.c3p0.max_statements" value="50"/>
+            <property name="hibernate.c3p0.idle_test_period" value="3000"/>
+        </properties>
+    </persistence-unit>
+</persistence>
